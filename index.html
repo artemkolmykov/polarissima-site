@@ -516,10 +516,10 @@
         <a href="#solutions">Solutions</a>
         <a href="#k-optimizer">IFR K-Factor Engine</a>
         <a href="#mcp">MCP & Agentic AI</a>
-        <a href="#contact">Contact</a>
+        <a href="#book-call">Schedule Call</a>
       </nav>
-      <a href="mailto:artem@polarissima.space?subject=Polarissima%20Architecture%20Brief%20Request" class="btn-primary">
-        artem@polarissima.space
+      <a href="#book-call" class="btn-primary">
+        Book 30-Min Call
       </a>
     </div>
   </header>
@@ -538,8 +538,8 @@
         <strong>Polarissima Ltd</strong> engineers quantitative prudential capital engines (<em>Regulation (EU) 2019/2033 — IFR/IFD</em>), real-time multi-venue dealing analytics, and deterministic <strong>Model Context Protocol (MCP)</strong> gateways for European brokers, custodians, and wealth managers.
       </p>
       <div class="hero-actions">
-        <a href="mailto:artem@polarissima.space?subject=Request%20K-Factor%20%26%20MCP%20Demo" class="btn-primary">
-          Request Technical Demo →
+        <a href="#book-call" class="btn-primary">
+          Schedule 30-Min Technical Demo →
         </a>
         <a href="#k-optimizer" class="btn-outline">
           Launch Live K-Factor Simulator
@@ -715,24 +715,39 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
+    <!-- Contact & Live Call Scheduler -->
+    <section id="book-call">
       <div class="container">
-        <div class="contact-banner">
+        <div class="section-eyebrow">Direct Engineering Consultation</div>
+        <h2 class="section-title">Schedule a Prudential Capital or MCP Architecture Review</h2>
+        <p class="section-desc">
+          Book a 15- or 30-minute Google Meet session directly below (synced in real time with our Cyprus schedule), or email <a href="mailto:artem@polarissima.space" style="color: var(--accent-cyan); text-decoration: none;">artem@polarissima.space</a>.
+        </p>
+
+        <div class="preset-bar" style="margin-bottom: 18px;">
+          <button class="preset-btn active" id="btn-cal-30" onclick="switchCal('polarissima/30min', this)">30-Min Architecture &amp; K-Factor Review</button>
+          <button class="preset-btn" id="btn-cal-15" onclick="switchCal('polarissima/15min', this)">15-Min Intro Call</button>
+          <a href="https://cal.com/polarissima/30min" target="_blank" rel="noopener" class="preset-btn" style="text-decoration: none;">Open in New Tab ↗</a>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-accent); border-radius: 16px; padding: 16px; overflow: hidden;">
+          <div style="width:100%; min-height:580px; overflow:scroll" id="my-cal-inline"></div>
+        </div>
+
+        <div class="contact-banner" id="contact" style="margin-top: 28px; padding: 32px 36px;">
           <div style="max-width: 640px;">
-            <div class="section-eyebrow">Direct Engineering Consultation</div>
-            <h2 style="font-size: 1.9rem; font-weight: 700; margin-bottom: 10px;">
-              Schedule a Prudential Capital or MCP Architecture Review
-            </h2>
-            <p style="color: var(--text-secondary); font-size: 0.98rem;">
-              Based in Limassol, Cyprus. We work directly with Executive Directors, Chief Risk Officers, Heads of Dealing, and Family Office CTOs to deploy on-premise K-Factor optimization and MCP data pipelines.
+            <div style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">
+              Prefer direct email?
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.94rem;">
+              Based in Limassol, Cyprus. We work directly with Executive Directors, Chief Risk Officers, Heads of Dealing, and Family Office CTOs.
             </p>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 12px;">
-            <a href="mailto:artem@polarissima.space?subject=Polarissima%20Consultation" class="btn-primary" style="justify-content: center; font-size: 1rem; padding: 14px 28px;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="mailto:artem@polarissima.space?subject=Polarissima%20Consultation" class="btn-primary" style="justify-content: center; font-size: 0.95rem; padding: 12px 24px;">
               Email: artem@polarissima.space
             </a>
-            <div class="mono" style="font-size: 0.8rem; color: var(--text-secondary); text-align: center;">
+            <div class="mono" style="font-size: 0.78rem; color: var(--text-secondary); text-align: center;">
               Artem Kolmykov · Director, Polarissima Ltd
             </div>
           </div>
@@ -805,6 +820,35 @@
         adviceEl.textContent = bindLabel + " currently sets the Pillar I floor (H = 0). Focus on ICARA Pillar II stress-testing, intra-quarter KFR surge prevention, and treasury yield optimization.";
       }
     }
+  </script>
+
+  <!-- Cal.com Inline Embed -->
+  <script type="text/javascript">
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+
+    function mountCal(calLink) {
+      document.getElementById("my-cal-inline").innerHTML = "";
+      Cal("init", "polarissima-embed", { origin: "https://app.cal.com" });
+      Cal.ns["polarissima-embed"]("inline", {
+        elementOrSelector: "#my-cal-inline",
+        calLink: calLink,
+        config: { layout: "month_view", theme: "dark" }
+      });
+      Cal.ns["polarissima-embed"]("ui", {
+        theme: "dark",
+        styles: { branding: { brandColor: "#38bdf8" } },
+        hideEventTypeDetails: false,
+        layout: "month_view"
+      });
+    }
+
+    function switchCal(calLink, btn) {
+      document.querySelectorAll("#book-call .preset-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      mountCal(calLink);
+    }
+
+    mountCal("polarissima/30min");
   </script>
 </body>
 </html>
