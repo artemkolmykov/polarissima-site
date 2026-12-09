@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Polarissima Ltd | Quantitative RegTech, IFR K-Factor Optimization & MCP Infrastructure</title>
-  <meta name="description" content="Polarissima Ltd (Limassol, Cyprus) builds quantitative prudential capital engines (EU IFR/IFD K-Factor Optimizer), algorithmic execution analytics, and Model Context Protocol (MCP) infrastructure for regulated investment firms." />
+  <title>Polarissima Ltd | EU IFR K-Factor Optimization, Systematic Risk Models &amp; MCP Infrastructure</title>
+  <meta name="description" content="Polarissima Ltd (Limassol, Cyprus, HE 418809) engineers EU IFR/IFD prudential capital engines, systematic model-portfolio and forensic due diligence research, execution analytics, and read-isolated MCP gateways for licensed CIFs, AIFMs, and MFOs." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@
       --accent-blue: #3b82f6;
       --accent-emerald: #10b981;
       --accent-amber: #f59e0b;
+      --accent-rose: #fb7185;
     }
 
     * {
@@ -30,12 +31,16 @@
       padding: 0;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-primary);
       color: var(--text-primary);
       line-height: 1.6;
-      overflow-x: hidden;
       background-image:
         radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.10), transparent 35%),
         radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.10), transparent 40%),
@@ -54,9 +59,12 @@
       padding: 2px 6px;
       border-radius: 4px;
       border: 1px solid rgba(56, 189, 248, 0.22);
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .container {
+      width: 100%;
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
@@ -68,7 +76,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.82);
+      background: rgba(6, 9, 19, 0.88);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -76,7 +84,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      gap: 16px;
+      min-height: 76px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
 
     .brand {
@@ -88,6 +100,7 @@
       font-weight: 700;
       font-size: 1.15rem;
       letter-spacing: 0.04em;
+      flex-shrink: 0;
     }
 
     .brand-mark {
@@ -107,7 +120,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .nav-links a {
@@ -120,6 +133,31 @@
 
     .nav-links a:hover {
       color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-toggle:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
     }
 
     .btn-primary {
@@ -136,6 +174,7 @@
       transition: transform 0.15s, box-shadow 0.2s;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
@@ -165,7 +204,7 @@
 
     /* Hero */
     .hero {
-      padding: 96px 0 72px;
+      padding: 88px 0 72px;
       position: relative;
     }
 
@@ -178,11 +217,13 @@
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.28);
       color: var(--accent-cyan);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 24px;
+      max-width: 100%;
+      flex-wrap: wrap;
     }
 
     .badge-dot {
@@ -191,15 +232,17 @@
       border-radius: 50%;
       background: var(--accent-emerald);
       box-shadow: 0 0 8px var(--accent-emerald);
+      flex-shrink: 0;
     }
 
     .hero h1 {
-      font-size: clamp(2.3rem, 4.5vw, 3.75rem);
+      font-size: clamp(2rem, 4.5vw, 3.75rem);
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -0.025em;
       max-width: 920px;
       margin-bottom: 24px;
+      overflow-wrap: break-word;
     }
 
     .hero h1 span {
@@ -209,23 +252,23 @@
     }
 
     .hero p.lead {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--text-secondary);
-      max-width: 760px;
+      max-width: 780px;
       margin-bottom: 36px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 56px;
+      gap: 14px;
+      margin-bottom: 52px;
     }
 
     /* Metrics strip */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -233,24 +276,27 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 22px 24px;
+      padding: 22px 20px;
+      min-width: 0;
     }
 
     .metric-val {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 4px;
+      overflow-wrap: anywhere;
     }
 
     .metric-label {
       font-size: 0.83rem;
       color: var(--text-secondary);
+      overflow-wrap: break-word;
     }
 
     /* Sections */
     section {
-      padding: 80px 0;
+      padding: 76px 0;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -264,23 +310,24 @@
     }
 
     .section-title {
-      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 14px;
+      overflow-wrap: break-word;
     }
 
     .section-desc {
       color: var(--text-secondary);
-      max-width: 720px;
-      font-size: 1.02rem;
-      margin-bottom: 44px;
+      max-width: 760px;
+      font-size: 1rem;
+      margin-bottom: 36px;
     }
 
     /* Solutions Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
@@ -288,11 +335,12 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 32px 28px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: border-color 0.25s, transform 0.2s;
+      min-width: 0;
     }
 
     .card:hover {
@@ -310,18 +358,21 @@
       color: var(--accent-cyan);
       margin-bottom: 18px;
       width: fit-content;
+      max-width: 100%;
     }
 
     .card h3 {
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 700;
       margin-bottom: 12px;
+      overflow-wrap: break-word;
     }
 
     .card p {
       color: var(--text-secondary);
       font-size: 0.94rem;
       margin-bottom: 20px;
+      overflow-wrap: break-word;
     }
 
     .card ul {
@@ -337,12 +388,19 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
+      min-width: 0;
+    }
+
+    .card ul li > span {
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .card ul li::before {
       content: "▹";
       color: var(--accent-cyan);
       font-weight: bold;
+      flex-shrink: 0;
     }
 
     /* Interactive Calculator */
@@ -350,38 +408,58 @@
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 17, 32, 0.95));
       border: 1px solid var(--border-accent);
       border-radius: 16px;
-      padding: 36px;
+      padding: 32px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      min-width: 0;
+    }
+
+    .calc-box > * {
+      min-width: 0;
+    }
+
+    .preset-note {
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      overflow-wrap: break-word;
     }
 
     .calc-inputs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .input-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
 
     .input-group label {
       font-size: 0.8rem;
       font-weight: 500;
       color: var(--text-secondary);
+      overflow-wrap: break-word;
     }
 
     .input-group input, .input-group select {
+      width: 100%;
+      min-width: 0;
       background: rgba(6, 9, 19, 0.85);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 10px 12px;
       color: var(--text-primary);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-family: 'JetBrains Mono', monospace;
     }
 
@@ -390,23 +468,65 @@
       border-color: var(--accent-cyan);
     }
 
+    .input-group input.invalid {
+      border-color: var(--accent-rose);
+    }
+
+    .pmcr-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .pmcr-chip {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+    }
+
+    .pmcr-chip:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .calc-error {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+      font-size: 0.83rem;
+    }
+
     .calc-results {
       background: rgba(6, 9, 19, 0.78);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
 
     .res-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 12px;
       padding: 10px 0;
       border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      min-width: 0;
     }
 
     .res-row:last-of-type {
@@ -419,6 +539,7 @@
       border-radius: 10px;
       background: rgba(16, 185, 129, 0.1);
       border: 1px solid rgba(16, 185, 129, 0.3);
+      min-width: 0;
     }
 
     .res-highlight .hl-title {
@@ -430,10 +551,11 @@
     }
 
     .res-highlight .hl-val {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: #f8fafc;
       margin-top: 2px;
+      overflow-wrap: anywhere;
     }
 
     /* Preset buttons */
@@ -441,18 +563,22 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .preset-btn {
       background: rgba(30, 41, 59, 0.7);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 6px;
       font-size: 0.78rem;
       cursor: pointer;
       transition: all 0.15s;
+      max-width: 100%;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
 
     .preset-btn:hover, .preset-btn.active {
@@ -466,11 +592,11 @@
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85));
       border: 1px solid var(--border-accent);
       border-radius: 16px;
-      padding: 48px;
+      padding: 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 32px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
@@ -490,16 +616,34 @@
     }
 
     @media (max-width: 920px) {
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-      .cards-grid { grid-template-columns: 1fr; }
-      .calc-box { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid { grid-template-columns: minmax(0, 1fr); }
+      .calc-box { grid-template-columns: minmax(0, 1fr); padding: 24px; gap: 24px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        order: 3;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 0 8px;
+        border-top: 1px solid var(--border-subtle);
+      }
+      .nav-links.open { display: flex; }
     }
 
-    @media (max-width: 560px) {
-      .metrics-grid { grid-template-columns: 1fr; }
-      .calc-inputs { grid-template-columns: 1fr; }
-      .contact-banner { padding: 28px; }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 56px 0 48px; }
+      section { padding: 56px 0; }
+      .metrics-grid { grid-template-columns: minmax(0, 1fr); }
+      .calc-inputs { grid-template-columns: minmax(0, 1fr); }
+      .calc-box { padding: 18px; }
+      .calc-results { padding: 18px; }
+      .card { padding: 22px 18px; }
+      .contact-banner { padding: 22px 18px; }
+      .nav-cta { display: none; }
     }
   </style>
 </head>
@@ -512,15 +656,20 @@
         <span class="brand-mark">P</span>
         <span>POLARISSIMA</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
         <a href="#solutions">Solutions</a>
         <a href="#k-optimizer">IFR K-Factor Engine</a>
-        <a href="#mcp">MCP & Agentic AI</a>
+        <a href="#mcp">MCP &amp; Agentic AI</a>
         <a href="#book-call">Schedule Call</a>
       </nav>
-      <a href="#book-call" class="btn-primary">
-        Book 30-Min Call
-      </a>
+      <div class="nav-actions">
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+          Menu ☰
+        </button>
+        <a href="#book-call" class="btn-primary nav-cta">
+          Book 30-Min Call
+        </a>
+      </div>
     </div>
   </header>
 
@@ -529,35 +678,35 @@
     <div class="container hero">
       <div class="badge">
         <span class="badge-dot"></span>
-        <span>LIMASSOL, CYPRUS · EU IFR/IFD REGTECH & QUANTITATIVE SYSTEMS</span>
+        <span>LIMASSOL, CYPRUS · EU IFR / K-FACTOR REGTECH, QUANT MODELS &amp; MCP</span>
       </div>
       <h1>
-        Prudential Capital Optimization &amp; <span>MCP Infrastructure</span> for Investment Firms
+        EU IFR Capital Optimization, <span>Systematic Risk Models</span> &amp; MCP Infrastructure
       </h1>
       <p class="lead">
-        <strong>Polarissima Ltd</strong> engineers quantitative prudential capital engines (<em>Regulation (EU) 2019/2033 — IFR/IFD</em>), real-time multi-venue dealing analytics, and deterministic <strong>Model Context Protocol (MCP)</strong> gateways for European brokers, custodians, and wealth managers.
+        <strong>Polarissima Ltd</strong> engineers quantitative prudential capital engines under <em>IFR (Regulation (EU) 2019/2033)</em> and <em>IFD (Directive (EU) 2019/2034)</em>, systematic model-portfolio &amp; forensic due diligence research, and read-isolated <strong>Model Context Protocol (MCP)</strong> gateways for licensed CIFs, AIFMs, and MFOs — starting with single-source read-only pilots validated against your current reporting.
       </p>
       <div class="hero-actions">
         <a href="#book-call" class="btn-primary">
           Schedule 30-Min Technical Demo →
         </a>
         <a href="#k-optimizer" class="btn-outline">
-          Launch Live K-Factor Simulator
+          Launch Illustrative K-Factor Simulator
         </a>
       </div>
 
       <div class="metrics-grid">
         <div class="metric-card">
-          <div class="metric-val mono">EU 2019/2033</div>
-          <div class="metric-label">Full IFR / IFD Pillar I, ICARA &amp; RTS 28 Prudential Coverage</div>
+          <div class="metric-val mono">IFR / IFD</div>
+          <div class="metric-label">Regulation (EU) 2019/2033 &amp; Directive (EU) 2019/2034 Pillar I, ICARA &amp; MiFID II Execution Analytics</div>
         </div>
         <div class="metric-card">
           <div class="metric-val mono">12.5×</div>
-          <div class="metric-label">Capital Weight Differential: Non-Seg CMH (0.50%) vs. ASA Level 1 (0.04%)</div>
+          <div class="metric-label">Coefficient Ratio on Same Notional: Non-Seg K-CMH (0.50%) vs. K-ASA (0.04%) — subject to binding D &amp; lag</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val mono">MCP Native</div>
-          <div class="metric-label">On-Premise Model Context Protocol Connectors for Live Brokerage Data</div>
+          <div class="metric-val mono">Read-Only Pilot</div>
+          <div class="metric-label">Single-Source On-Premise / VPC Pilot Architecture Before Any Production Integration</div>
         </div>
         <div class="metric-card">
           <div class="metric-val mono">HE 418809</div>
@@ -570,9 +719,9 @@
     <section id="solutions">
       <div class="container">
         <div class="section-eyebrow">Core Engineering Pillars</div>
-        <h2 class="section-title">Built for CROs, CFOs, Heads of Dealing &amp; Advisory Desks</h2>
+        <h2 class="section-title">Built for CROs, CFOs, Heads of Dealing, Investment Committees &amp; MFOs</h2>
         <p class="section-desc">
-          We bridge the gap between real-time trading book execution and quarterly supervisory reporting—turning regulatory constraints into measurable capital efficiency.
+          We start with a scoped read-only reconciliation pilot on one data source—linking trading-book exposures and counterparty structure to quarterly supervisory reporting, alongside B2B systematic model-portfolio research and quantitative risk engineering for licensed institutions, with production connectors gated by client acceptance criteria.
         </p>
 
         <div class="cards-grid">
@@ -582,14 +731,14 @@
               <span class="card-tag mono">01 / PRUDENTIAL ENGINE</span>
               <h3>Polarissima K-Optimizer™</h3>
               <p>
-                Real-time telemetry and optimization of IFR Own Funds Requirements across Risk-to-Client (RtC), Risk-to-Market (RtM), and Risk-to-Firm (RtF).
+                Reconciliation and scenario modeling of IFR Own Funds Requirements across Risk-to-Client (RtC), Risk-to-Market (RtM), and Risk-to-Firm (RtF), starting in read-only pilot mode.
               </p>
             </div>
             <ul>
-              <li>Binding constraint diagnostics: <code class="pill">D = max(PMCR, FOR, KFR)</code> &amp; actionable headroom</li>
-              <li>Automated Cash-to-QMMF sweep modeling (<code class="pill">K-CMH</code> 0.40%/0.50% → <code class="pill">K-ASA</code> 0.04%)</li>
-              <li><code class="pill">K-NPR</code> vs. <code class="pill">K-TCD</code> hedging efficiency &amp; third-country LP buffer control (<code class="pill">PS-01-2019</code>)</li>
-              <li>Automated <code class="pill">ICARA</code> stress-testing &amp; Pillar III disclosure reconciliation</li>
+              <li><span>Binding constraint diagnostics: <code class="pill">D = max(PMCR, FOR, KFR)</code> &amp; arithmetic headroom <code class="pill">H</code></span></li>
+              <li><span>Client-money structure modeling: segregation (<code class="pill">0.50% → 0.40%</code> cuts K-CMH 20%) and consent-gated QMMF scenarios (<code class="pill">K-CMH</code> vs. <code class="pill">K-ASA 0.04%</code>, subject to legal review, 3-month rolling lag, and client-interest rules under ESMA Q&amp;A 2785)</span></li>
+              <li><span>Joint <code class="pill">K-NPR</code> / <code class="pill">K-TCD</code> / <code class="pill">K-CON</code> hedging trade-offs &amp; third-country LP buffer checks</span></li>
+              <li><span>Structured inputs for <code class="pill">ICARA / ICARAP</code>, Pillar III reconciliation &amp; Class 2 <code class="pill">XBRL</code> prudential forms</span></li>
             </ul>
           </div>
 
@@ -599,14 +748,14 @@
               <span class="card-tag mono">02 / AGENTIC AI &amp; MCP</span>
               <h3>MCP Financial Gateways</h3>
               <p>
-                Secure, read-isolated Model Context Protocol (MCP) servers connecting live brokerage back-offices, portfolios, and risk limits to institutional AI workflows.
+                Read-isolated Model Context Protocol (MCP) gateways designed to expose deterministic, audit-logged portfolio and risk queries inside client-controlled environments.
               </p>
             </div>
             <ul>
-              <li>Zero-hallucination portfolio analytics, margin surveillance &amp; client reporting</li>
-              <li>Automated MiFID II suitability, appropriateness &amp; AML/KYC compliance checks</li>
-              <li>On-premise / VPC deployment with full <code class="pill">DORA</code> &amp; audit-trail governance</li>
-              <li>Seamless integration with Tradernet, MT5, cTrader, FIX &amp; custom OMS APIs</li>
+              <li><span>Deterministic, schema-validated portfolio analytics, margin surveillance &amp; reporting support</span></li>
+              <li><span>Configurable rule checks for MiFID II suitability, appropriateness &amp; compliance workflows</span></li>
+              <li><span>On-premise / private VPC deployment designed to support <code class="pill">DORA</code>-aligned governance &amp; audit trails</span></li>
+              <li><span>Single-source read-only pilot first; modular adapters (MT5, cTrader, FIX, custom OMS) scoped per acceptance phase</span></li>
             </ul>
           </div>
 
@@ -614,16 +763,33 @@
           <div class="card">
             <div>
               <span class="card-tag mono">03 / QUANT INFRASTRUCTURE</span>
-              <h3>Algorithmic Dealing &amp; Routing</h3>
+              <h3>Algorithmic Dealing &amp; Execution Analytics</h3>
               <p>
-                Low-latency execution analytics, multi-prime smart order routing, and systematic book management for Class 2 CIFs and institutional custodians.
+                Execution-quality diagnostics, liquidity-provider exposure modeling, and systematic book analytics for Class 2 CIFs and institutional custodians.
               </p>
             </div>
             <ul>
-              <li>Dynamic pre-trade routing across EEA/G20 primes vs. offshore liquidity hubs</li>
-              <li>Real-time <code class="pill">K-DTF</code> &amp; <code class="pill">K-COH</code> notional flow tracking with rolling window forecasts</li>
-              <li>Automated <code class="pill">RTS 28</code> execution quality &amp; slippage asymmetry auditing</li>
-              <li>Custom quantitative strategy &amp; risk-bridge engineering in C++, Python &amp; Rust</li>
+              <li><span>Pre-trade scenario analysis across EEA/G20 primes vs. third-country liquidity venues</span></li>
+              <li><span><code class="pill">K-DTF</code> &amp; <code class="pill">K-COH</code> notional flow tracking with rolling-window forecasts</span></li>
+              <li><span><code class="pill">MiFID II</code> best-execution quality &amp; slippage asymmetry monitoring (reflecting removal of annual RTS 28 publication)</span></li>
+              <li><span>Custom quantitative risk &amp; execution engineering in C++, Python &amp; Rust</span></li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card" id="quant-dd">
+            <div>
+              <span class="card-tag mono">04 / QUANT MODELS &amp; FORENSIC DD</span>
+              <h3>Systematic Portfolios &amp; Forensic Due Diligence</h3>
+              <p>
+                B2B model-portfolio architecture, causal quantitative due diligence, and execution/drawdown overlays engineered for licensed CIFs, AIFMs, MFOs, and investment committees.
+              </p>
+            </div>
+            <ul>
+              <li><span>All-Weather &amp; Lombard / Equity-Release model portfolios (<code class="pill">UCITS / US ETF / RWA</code>: CLO + Trend CTA + Gold + spread-gate IPS; <code class="pill">−9.00%</code> net max drawdown in 2022–2026 backtest, 0 margin calls)</span></li>
+              <li><span>Independent causal <code class="pill">Quant &amp; Forensic Due Diligence</code> (<code class="pill">strict t−1 → t</code>, Purged K-Fold / CPCV / DSR) auditing external managers, structured notes &amp; RWA/crypto strategies</span></li>
+              <li><span>Execution-cost &amp; drawdown control overlays (<code class="pill">No-Trade Buffer</code>, shadow risk guards) layered onto existing institutional portfolios</span></li>
+              <li><span><strong>B2B Scope Disclaimer:</strong> <code class="pill">POLARISSIMA LTD (HE 418809)</code> provides B2B research, software, and risk modeling exclusively to licensed institutions — not retail brokerage or direct discretionary portfolio management</span></li>
             </ul>
           </div>
         </div>
@@ -636,50 +802,66 @@
         <div class="section-eyebrow">Interactive Prudential Diagnostics</div>
         <h2 class="section-title">EU IFR K-Factor &amp; Binding Constraint Simulator</h2>
         <p class="section-desc">
-          Select a real anonymized Cyprus CIF profile from public Pillar III disclosures or enter your firm's metrics to evaluate your binding constraint <code class="pill">D = max(PMCR, FOR, KFR)</code> and reducible K-Factor headroom <code class="pill">H</code>.
+          Explore public Class 2 Cyprus CIF Pillar III disclosures (attributed by entity, date, and reporting currency) or an illustrative synthetic example to evaluate <code class="pill">D = max(PMCR, FOR, KFR)</code> and the arithmetic headroom <code class="pill">H = max(0, KFR − max(PMCR, FOR))</code>.
         </p>
 
-        <div class="preset-bar">
-          <button class="preset-btn active" onclick="loadPreset('custodian')">Multi-Asset Prime / Custodian (€4B ASA)</button>
-          <button class="preset-btn" onclick="loadPreset('mega_hybrid')">Tier-1 Multi-Asset Broker ($35M KFR)</button>
-          <button class="preset-btn" onclick="loadPreset('bbook')">Pure B-Book CFD Market Maker ($78M K-NPR)</button>
-          <button class="preset-btn" onclick="loadPreset('for_bound')">FOR-Bound Wealth / Stock CIF</button>
+        <div class="preset-bar" id="sim-preset-bar">
+          <button type="button" class="preset-btn active" onclick="loadPreset('custodian', this)">EXT Ltd / EXANTE (30.09.2025, EUR)</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('market_risk', this)">Capital Com SV — $78.63M K-NPR (31.12.2025, USD)</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('for_bound', this)">Ultima Cyprus — FOR-Bound (31.12.2025, USD)</button>
+          <button type="button" class="preset-btn" onclick="loadPreset('mega_hybrid', this)">Illustrative Hybrid Demo (Synthetic, EUR)</button>
+        </div>
+
+        <div class="preset-note" id="preset_note">
+          Public Pillar III as of 30.09.2025 (EXT Ltd, EUR): KFR €3.735M, FOR €3.436M, H €0.299M (~€0.30M). Disclosed Pillar I total coverage is 119.90%; a separate individual CET1 requirement (€4.092M) leaves ~€386.8k CET1 buffer.
         </div>
 
         <div class="calc-box">
           <div>
             <div class="calc-inputs">
               <div class="input-group">
-                <label>Regulatory Own Funds / CET1 (M)</label>
-                <input type="number" id="inp_cet1" value="4.48" step="0.1" oninput="recalc()" />
-              </div>
-              <div class="input-group">
-                <label>Permanent Min. Capital PMCR (M)</label>
-                <select id="inp_pmcr" onchange="recalc()">
-                  <option value="0.75" selected>0.75M (Class 2 Dealing / CIF)</option>
-                  <option value="0.15">0.15M (Class 2 Agency / RTO)</option>
-                  <option value="0.075">0.075M (Class 3 Advisory)</option>
+                <label for="inp_currency">Reporting Currency</label>
+                <select id="inp_currency" onchange="recalc()">
+                  <option value="€" selected>EUR (€M)</option>
+                  <option value="$">USD ($M)</option>
                 </select>
               </div>
               <div class="input-group">
-                <label>Fixed Overheads Req. FOR (M)</label>
-                <input type="number" id="inp_for" value="3.44" step="0.1" oninput="recalc()" />
+                <label for="inp_ownfunds">Total Regulatory Own Funds (M)</label>
+                <input type="number" id="inp_ownfunds" value="4.478" min="0" step="0.001" required oninput="recalc()" />
               </div>
               <div class="input-group">
-                <label>K-CMH: Client Money Req. (M)</label>
-                <input type="number" id="inp_kcmh" value="1.99" step="0.05" oninput="recalc()" />
+                <label for="inp_pmcr">Permanent Min. Capital — PMCR (M)</label>
+                <input type="number" id="inp_pmcr" value="0.750" min="0" step="0.001" required oninput="recalc()" />
+                <div class="pmcr-shortcuts" aria-label="Activity-based PMCR shortcuts">
+                  <button type="button" class="pmcr-chip" onclick="setPmcr(0.750)">€0.75M</button>
+                  <button type="button" class="pmcr-chip" onclick="setPmcr(0.150)">€0.15M</button>
+                  <button type="button" class="pmcr-chip" onclick="setPmcr(0.075)">€0.075M</button>
+                  <button type="button" class="pmcr-chip" onclick="setPmcr(0.881)">$0.881M*</button>
+                </div>
               </div>
               <div class="input-group">
-                <label>K-ASA: Custody Assets Req. (M)</label>
-                <input type="number" id="inp_kasa" value="1.59" step="0.05" oninput="recalc()" />
+                <label for="inp_for">Fixed Overheads Req. — FOR (M)</label>
+                <input type="number" id="inp_for" value="3.436" min="0" step="0.001" required oninput="recalc()" />
               </div>
               <div class="input-group">
-                <label>K-NPR + K-TCD + K-DTF + K-COH (M)</label>
-                <input type="number" id="inp_kother" value="0.15" step="0.05" oninput="recalc()" />
+                <label for="inp_kcmh">K-CMH: Client Money Held (M)</label>
+                <input type="number" id="inp_kcmh" value="1.990" min="0" step="0.001" required oninput="recalc()" />
+              </div>
+              <div class="input-group">
+                <label for="inp_kasa">K-ASA: Assets Safeguarded (M)</label>
+                <input type="number" id="inp_kasa" value="1.590" min="0" step="0.001" required oninput="recalc()" />
+              </div>
+              <div class="input-group" style="grid-column: 1 / -1;">
+                <label for="inp_kother">Other K-Factors: K-NPR/K-CMG, K-TCD, K-CON, K-DTF, K-COH, K-AUM (M)</label>
+                <input type="number" id="inp_kother" value="0.155" min="0" step="0.001" required oninput="recalc()" />
               </div>
             </div>
-            <p style="margin-top: 18px; font-size: 0.82rem; color: var(--text-muted);">
-              *Under Article 11(1) of Regulation (EU) 2019/2033 (IFR), an investment firm's Own Funds Requirement equals <code class="pill">D = max(PMCR, FOR, KFR)</code>. Lowering K-Factors directly reduces Pillar I required capital up to the reducible headroom <code class="pill">H = max(0, KFR − max(PMCR, FOR))</code>.
+
+            <div class="calc-error" id="calc_error" role="alert"></div>
+
+            <p style="margin-top: 18px; font-size: 0.8rem; color: var(--text-muted);">
+              *Simplified Class 2 Pillar I illustration under IFR Art. 9, 11 &amp; 15 (Regulation (EU) 2019/2033). PMCR (€750k / €150k / €75k) is set by authorized activities and client-asset permissions (converted into reporting currency, e.g., $0.881M at 31.12.2025 FX); Class 3 firms compute <code class="pill">D = max(PMCR, FOR)</code> without KFR. IFR Art. 9 requires <code class="pill">CET1 ≥ 56%·D</code>, <code class="pill">Tier 1 ≥ 75%·D</code>, and <code class="pill">Total Own Funds ≥ 100%·D</code>, excluding individual SREP / Pillar II add-ons. K-CMG may substitute K-NPR where authorized. <code class="pill">H</code> is the upper arithmetic limit of reducing <code class="pill">D</code> via KFR alone while PMCR and FOR remain fixed.
             </p>
           </div>
 
@@ -687,27 +869,31 @@
             <div>
               <div class="res-row">
                 <span style="color: var(--text-secondary);">Total K-Factor Requirement (KFR):</span>
-                <span class="mono" id="out_kfr" style="font-weight: 700;">3.73M</span>
+                <span class="mono" id="out_kfr" style="font-weight: 700;">€3.735M</span>
               </div>
               <div class="res-row">
                 <span style="color: var(--text-secondary);">Floor max(PMCR, FOR):</span>
-                <span class="mono" id="out_floor" style="font-weight: 600;">3.44M</span>
-              </div>
-              <div class="res-row" style="gap: 12px;">
-                <span style="color: var(--text-secondary);">Binding Pillar I Req. (D):</span>
-                <span class="mono" id="out_binding" style="font-weight: 700; color: var(--accent-cyan); text-align: right;">3.73M (K-Factors)</span>
+                <span class="mono" id="out_floor" style="font-weight: 600;">€3.436M</span>
               </div>
               <div class="res-row">
-                <span style="color: var(--text-secondary);">Pillar I Capital Ratio (CAR):</span>
-                <span class="mono" id="out_car" style="font-weight: 700;">120.1%</span>
+                <span style="color: var(--text-secondary);">Binding Pillar I Req. (D):</span>
+                <span class="mono" id="out_binding" style="font-weight: 700; color: var(--accent-cyan); text-align: right;">€3.735M (KFR)</span>
+              </div>
+              <div class="res-row">
+                <span style="color: var(--text-secondary);">Total Own Funds ÷ D (Pillar I):</span>
+                <span class="mono" id="out_car" style="font-weight: 700;">119.9%</span>
+              </div>
+              <div class="res-row">
+                <span style="color: var(--text-secondary);">Art. 9 Min. Floors (CET1 56% / T1 75%):</span>
+                <span class="mono" id="out_tiers" style="font-weight: 500; font-size: 0.82rem;">€2.092M / €2.801M</span>
               </div>
             </div>
 
             <div class="res-highlight">
-              <div class="hl-title" id="out_hl_title">Reducible K-Factor Headroom (H)</div>
-              <div class="hl-val mono" id="out_headroom">0.29M</div>
-              <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;" id="out_advice">
-                KFR is the active binding constraint. Sweeping idle non-segregated CMH (0.50%) into Level-1 ASA/QMMF (0.04%) directly lowers Pillar I &amp; CET1 floors.
+              <div class="hl-title" id="out_hl_title">Arithmetic K-Factor Headroom (H)</div>
+              <div class="hl-val mono" id="out_headroom">€0.299M</div>
+              <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px; overflow-wrap: break-word;" id="out_advice">
+                KFR is the active binding constraint. Reducing net KFR lowers Pillar I D by up to €0.299M (subject to full KFR interaction, rolling-average lag for CMH/ASA/DTF, and firm-specific Pillar II requirements).
               </div>
             </div>
           </div>
@@ -725,17 +911,17 @@
         </p>
 
         <div class="preset-bar" style="margin-bottom: 18px;">
-          <button class="preset-btn active" id="btn-cal-30" onclick="switchCal('polarissima/30min', this)">30-Min Architecture &amp; K-Factor Review</button>
-          <button class="preset-btn" id="btn-cal-15" onclick="switchCal('polarissima/15min', this)">15-Min Intro Call</button>
-          <a href="https://cal.com/polarissima/30min" target="_blank" rel="noopener" class="preset-btn" style="text-decoration: none;">Open in New Tab ↗</a>
+          <button type="button" class="preset-btn active" id="btn-cal-30" onclick="switchCal('polarissima/30min', this)">30-Min Architecture &amp; K-Factor Review</button>
+          <button type="button" class="preset-btn" id="btn-cal-15" onclick="switchCal('polarissima/15min', this)">15-Min Intro Call</button>
+          <a id="cal-external-link" href="https://cal.com/polarissima/30min" target="_blank" rel="noopener" class="preset-btn" style="text-decoration: none;">Open in New Tab ↗</a>
         </div>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-accent); border-radius: 16px; padding: 16px; overflow: hidden;">
-          <div style="width:100%; min-height:580px; overflow:scroll" id="my-cal-inline"></div>
+          <div style="width:100%; min-height:580px; overflow:auto" id="my-cal-inline"></div>
         </div>
 
-        <div class="contact-banner" id="contact" style="margin-top: 28px; padding: 32px 36px;">
-          <div style="max-width: 640px;">
+        <div class="contact-banner" id="contact" style="margin-top: 28px;">
+          <div style="max-width: 640px; min-width: 0;">
             <div style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;">
               Prefer direct email?
             </div>
@@ -758,68 +944,184 @@
 
   <!-- Footer -->
   <footer>
-    <div class="container footer-inner">
-      <div>
-        <strong style="color: var(--text-secondary);">POLARISSIMA LTD</strong> · Reg. No. HE 418809 · Limassol, Cyprus
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: var(--text-secondary);">POLARISSIMA LTD</strong> · Reg. No. HE 418809 · Limassol, Cyprus
+        </div>
+        <div class="mono">
+          <a href="mailto:artem@polarissima.space" style="color: var(--text-secondary); text-decoration: none;">artem@polarissima.space</a> · polarissima.space
+        </div>
       </div>
-      <div class="mono">
-        <a href="mailto:artem@polarissima.space" style="color: var(--text-secondary); text-decoration: none;">artem@polarissima.space</a> · polarissima.space
-      </div>
+      <p style="margin-top: 12px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5;">
+        B2B Institutional Notice: POLARISSIMA LTD (HE 418809) provides quantitative research, RegTech software, and risk-modeling services exclusively to licensed financial institutions and does not offer retail brokerage, custody, or direct discretionary portfolio management.
+      </p>
     </div>
   </footer>
 
   <script>
+    (function setupMobileNav() {
+      const toggle = document.getElementById('nav-toggle');
+      const nav = document.getElementById('primary-nav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', function () {
+        const isOpen = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
     const presets = {
-      custodian: { cet1: 4.48, pmcr: "0.75", for_val: 3.44, kcmh: 1.99, kasa: 1.59, kother: 0.15 },
-      mega_hybrid: { cet1: 89.97, pmcr: "0.75", for_val: 18.41, kcmh: 6.02, kasa: 3.42, kother: 25.71 },
-      bbook: { cet1: 68.59, pmcr: "0.75", for_val: 23.09, kcmh: 0.74, kasa: 0.00, kother: 66.52 },
-      for_bound: { cet1: 34.65, pmcr: "0.75", for_val: 6.07, kcmh: 0.28, kasa: 1.02, kother: 2.20 }
+      custodian: {
+        currency: '€',
+        ownFunds: 4.478,
+        pmcr: 0.750,
+        for_val: 3.436,
+        kcmh: 1.990,
+        kasa: 1.590,
+        kother: 0.155,
+        note: 'Public Pillar III as of 30.09.2025 (EXT Ltd, EUR): KFR €3.735M, FOR €3.436M, H €0.299M (~€0.30M). Disclosed Pillar I total coverage is 119.90%; a separate individual CET1 requirement (€4.092M) leaves ~€386.8k CET1 buffer.'
+      },
+      market_risk: {
+        currency: '$',
+        ownFunds: 127.447,
+        pmcr: 0.881,
+        for_val: 17.903,
+        kcmh: 0.434,
+        kasa: 0.001,
+        kother: 80.813,
+        note: 'Public Pillar III as of 31.12.2025 (Capital Com SV, USD): Own Funds $127.447M, PMCR $0.881M (€750k at 31.12.2025 FX), FOR $17.903M, KFR $81.248M (incl. $78.631M K-NPR = 96.78% of KFR), H $63.345M. Disclosure describes a market-position hedging book.'
+      },
+      for_bound: {
+        currency: '$',
+        ownFunds: 34.646,
+        pmcr: 0.881,
+        for_val: 6.067,
+        kcmh: 0.557,
+        kasa: 1.015,
+        kother: 1.928,
+        note: 'Public Pillar III as of 31.12.2025 (The Ultima Investments Cyprus, USD): Own Funds $34.646M, PMCR $0.881M (€750k at 31.12.2025 FX), FOR $6.067M, KFR $3.500M (K-CMH $0.557M, K-ASA $1.015M, other K-factors $1.928M), H = $0.'
+      },
+      mega_hybrid: {
+        currency: '€',
+        ownFunds: 89.970,
+        pmcr: 0.750,
+        for_val: 18.410,
+        kcmh: 6.020,
+        kasa: 3.420,
+        kother: 25.710,
+        note: 'Illustrative synthetic demo profile (EUR) — not attributed to a specific public Pillar III disclosure. KFR €35.150M vs. FOR €18.410M gives arithmetic headroom H = €16.740M.'
+      }
     };
 
-    function loadPreset(key) {
+    function fmtM(sym, val) {
+      const abs = Math.abs(val);
+      const digits = (abs > 0 && abs < 0.01) ? 4 : 3;
+      return sym + val.toFixed(digits) + 'M';
+    }
+
+    function setPmcr(val) {
+      document.getElementById('inp_pmcr').value = val;
+      recalc();
+    }
+
+    function loadPreset(key, btn) {
       const p = presets[key];
-      document.getElementById('inp_cet1').value = p.cet1;
+      if (!p) return;
+      document.getElementById('inp_currency').value = p.currency;
+      document.getElementById('inp_ownfunds').value = p.ownFunds;
       document.getElementById('inp_pmcr').value = p.pmcr;
       document.getElementById('inp_for').value = p.for_val;
       document.getElementById('inp_kcmh').value = p.kcmh;
       document.getElementById('inp_kasa').value = p.kasa;
       document.getElementById('inp_kother').value = p.kother;
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
+      document.getElementById('preset_note').textContent = p.note;
+      document.querySelectorAll('#sim-preset-bar .preset-btn').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
       recalc();
     }
 
+    function parseNonNegative(id, label) {
+      const el = document.getElementById(id);
+      const raw = el.value.trim();
+      const num = Number(raw);
+      if (raw === '' || !Number.isFinite(num) || num < 0) {
+        el.classList.add('invalid');
+        return { ok: false, error: label + ' must be a non-negative number.' };
+      }
+      el.classList.remove('invalid');
+      return { ok: true, value: num };
+    }
+
     function recalc() {
-      const cet1 = parseFloat(document.getElementById('inp_cet1').value) || 0;
-      const pmcr = parseFloat(document.getElementById('inp_pmcr').value) || 0;
-      const for_val = parseFloat(document.getElementById('inp_for').value) || 0;
-      const kcmh = parseFloat(document.getElementById('inp_kcmh').value) || 0;
-      const kasa = parseFloat(document.getElementById('inp_kasa').value) || 0;
-      const kother = parseFloat(document.getElementById('inp_kother').value) || 0;
+      const sym = document.getElementById('inp_currency').value || '€';
+      const checks = [
+        parseNonNegative('inp_ownfunds', 'Total Regulatory Own Funds'),
+        parseNonNegative('inp_pmcr', 'PMCR'),
+        parseNonNegative('inp_for', 'FOR'),
+        parseNonNegative('inp_kcmh', 'K-CMH'),
+        parseNonNegative('inp_kasa', 'K-ASA'),
+        parseNonNegative('inp_kother', 'Other K-Factors')
+      ];
+      const errBox = document.getElementById('calc_error');
+      const bad = checks.filter(function (c) { return !c.ok; });
+      if (bad.length > 0) {
+        errBox.style.display = 'block';
+        errBox.textContent = bad.map(function (c) { return c.error; }).join(' ');
+        ['out_kfr', 'out_floor', 'out_binding', 'out_car', 'out_tiers', 'out_headroom'].forEach(function (id) {
+          document.getElementById(id).textContent = '—';
+        });
+        document.getElementById('out_advice').textContent = 'Enter valid non-negative figures for all required inputs to compute Pillar I requirements.';
+        return;
+      }
+      errBox.style.display = 'none';
+      errBox.textContent = '';
+
+      const ownFunds = checks[0].value;
+      const pmcr = checks[1].value;
+      const for_val = checks[2].value;
+      const kcmh = checks[3].value;
+      const kasa = checks[4].value;
+      const kother = checks[5].value;
 
       const kfr = kcmh + kasa + kother;
       const floor = Math.max(pmcr, for_val);
       const binding = Math.max(floor, kfr);
       const headroom = Math.max(0, kfr - floor);
-      const car = binding > 0 ? (cet1 / binding) * 100 : 0;
+      const eps = 1e-9;
 
-      let bindLabel = "K-Factors";
-      if (binding === for_val && for_val >= kfr) bindLabel = "FOR (Fixed Overheads)";
-      if (binding === pmcr && pmcr >= for_val && pmcr >= kfr) bindLabel = "PMCR (Initial Capital)";
+      const tied = [];
+      if (Math.abs(binding - pmcr) <= eps) tied.push('PMCR');
+      if (Math.abs(binding - for_val) <= eps) tied.push('FOR');
+      if (Math.abs(binding - kfr) <= eps) tied.push('KFR');
+      const bindLabel = tied.length > 1 ? tied.join(' & ') + ' (Tied)' : tied[0];
 
-      document.getElementById('out_kfr').textContent = kfr.toFixed(2) + "M";
-      document.getElementById('out_floor').textContent = floor.toFixed(2) + "M";
-      document.getElementById('out_binding').textContent = binding.toFixed(2) + "M (" + bindLabel + ")";
-      document.getElementById('out_car').textContent = car.toFixed(1) + "%";
-      document.getElementById('out_headroom').textContent = headroom.toFixed(2) + "M";
+      document.getElementById('out_kfr').textContent = fmtM(sym, kfr);
+      document.getElementById('out_floor').textContent = fmtM(sym, floor);
+      document.getElementById('out_binding').textContent = fmtM(sym, binding) + ' (' + bindLabel + ')';
+      document.getElementById('out_car').textContent = binding > eps ? ((ownFunds / binding) * 100).toFixed(1) + '%' : 'N/A';
+      document.getElementById('out_tiers').textContent = fmtM(sym, binding * 0.56) + ' / ' + fmtM(sym, binding * 0.75);
+      document.getElementById('out_headroom').textContent = fmtM(sym, headroom);
 
       const adviceEl = document.getElementById('out_advice');
-      if (headroom > 0.01) {
-        adviceEl.textContent = "KFR is the active binding constraint. Optimizing K-CMH (0.50% → 0.04% ASA), K-TCD netting, and K-NPR hedging directly releases up to " + headroom.toFixed(2) + "M in Pillar I regulatory capital.";
+      if (headroom > eps) {
+        adviceEl.textContent =
+          'KFR exceeds max(PMCR, FOR) by ' + fmtM(sym, headroom) +
+          '. Reducing net KFR lowers Pillar I D by up to this arithmetic limit (subject to full KFR interaction, rolling-average lag for CMH/ASA/DTF, client consent & legal review for QMMF, and any firm-specific Pillar II / SREP add-ons).';
       } else {
-        adviceEl.textContent = bindLabel + " currently sets the Pillar I floor (H = 0). Focus on ICARA Pillar II stress-testing, intra-quarter KFR surge prevention, and treasury yield optimization.";
+        adviceEl.textContent =
+          bindLabel + ' currently sets the Pillar I floor (H = ' + sym + '0.000M). Reducing KFR alone does not lower Pillar I D unless FOR/PMCR changes; focus on ICARA Pillar II stress-testing, surge prevention, and cost-of-hedging optimization.';
       }
     }
+
+    recalc();
   </script>
 
   <!-- Cal.com Inline Embed -->
@@ -843,8 +1145,12 @@
     }
 
     function switchCal(calLink, btn) {
-      document.querySelectorAll("#book-call .preset-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#book-call button.preset-btn").forEach(function (b) {
+        b.classList.remove("active");
+      });
       if (btn) btn.classList.add("active");
+      const ext = document.getElementById("cal-external-link");
+      if (ext) ext.href = "https://cal.com/" + calLink;
       mountCal(calLink);
     }
 
